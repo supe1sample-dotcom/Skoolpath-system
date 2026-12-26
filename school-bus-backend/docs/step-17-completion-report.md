@@ -1,0 +1,9 @@
+# Step 17 · Automated implementation verified with delivery limitations
+
+The [OTP contract](contracts/parent-authentication-contract.md) and [notification contract](contracts/notification-contract.md) describe endpoint behavior, controls and remaining delivery configuration. The Step 16 implementation dependency is closed. Only isolated synthetic six-digit delivery and the explicit debug demo are supported. No SMS provider or remote push, phone UI or Android runtime certification.
+
+The backend changed src/modules/authentication/{authentication.routes,parent-otp}.js, src/shared/errors.js, src/modules/notifications/{notifications.routes,trip-alerts}.js, attendance/attendance.routes.js, trips/trips.routes.js, eta/engine.js, parents/parents.routes.js, snapshot/snapshot.routes.js and realtime/realtime.routes.js under src/modules. Tests changed in tests/{parent-otp,lifecycle,management.test,oakridge.test}.js. OpenAPI, affected contracts and project indexes updated. Parent changed its main manifest, MainActivity.kt, ParentAlerts.kt, ParentApi.kt, SafeRideViewModel.kt, LoginScreen.kt, strings.xml and ParentIntegrationTest.kt.
+
+Verification in recovery/step17-resume includes regression.log (33 passed, zero failures or skips), signature.log (v2 verified), parent.log (APK, eight JVM tests, lint with zero errors and 78 warnings), and matching read-only main digests with all 27 migrations verified. APK at app files/parent app/app/build/outputs/apk/debug/app-debug.apk. The suite verifies multi-recipient filtering, expired codes, limits, undo and read persistence, SSE refresh, rollback and duplicate suppression. No live provider was contacted.
+
+Recovery for work after the demo adjustment is recovery/step17-resume. Restore the changed sources and contracts from its matching paths and remove only introduced source modules and tests absent from that copy. Rebuild and restart. Original pre-demo sources are in recovery/step17. No database rollback is needed.

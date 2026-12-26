@@ -1,0 +1,7 @@
+import { parentStop, childEta } from '../eta/projection.js';
+import { trackingColumns } from '../gps/tracking.js';
+
+export function registerStudents({ id, must, route, scoped, linkedChild }) {
+  route('get', '/me/children', request => { must(request.actor.role === 'parent'); return scoped(request, async client => (await client.query("SELECT s.* FROM students s JOIN parent_student_links l ON l.student_id=s.id AND l.school_id=s.school_id WHERE l.parent_user_id=$1 AND l.verification_status='verified' AND l.is_active AND s.is_active", [request.actor.userId])).rows); });
+  route('get', '/me/children/:id/status', request => { must(request.actor.role === 'parent'); id(request.params.id, 'child id'); return scoped(request, async client => { const row=(await client.query(`SELECT a.*,t.status AS trip_status,t.bus_id,${trackingColumns},${parentStop} FROM parent_student_links link JOIN attendance a ON a.student_id=link.student_id AND a.school_id=link.school_id JOIN trip_sessions t ON t.id=a.trip_session_id AND t.school_id=a.school_id LEFT JOIN bus_live_state l ON l.school_id=t.school_id AND l.bus_id=t.bus_id AND l.active_trip_session_id=t.id LEFT JOIN trip_session_students ss ON ss.trip_session_id=t.id AND ss.student_id=a.student_id AND ss.school_id=a.school_id WHERE ${linkedChild} ORDER BY (t.status='ongoing') DESC,t.started_at DESC,t.id DESC LIMIT 1`, [request.actor.userId, request.params.id])).rows[0] ; return row ? childEta(row) : null; }); });
+}

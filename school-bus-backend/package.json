@@ -1,0 +1,28 @@
+{
+  "name": "school-bus-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo:fleet": "node scripts/fleet-local-demo.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:check": "node database/scripts/check.js",
+    "db:migrate": "node database/scripts/migrate.js main",
+    "db:migrate:test": "node database/scripts/migrate.js test",
+    "db:seed": "node database/seeds/seed.js main",
+    "db:seed:test": "node database/seeds/seed.js test",
+    "db:seed:oakridge": "node database/seeds/oakridge.js main",
+    "db:seed:oakridge:test": "node database/seeds/oakridge.js test",
+    "db:backup": "node database/scripts/backup.js",
+    "test": "node database/scripts/run-tests.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "node-pg-migrate": "^8.0.0"
+  }
+}
